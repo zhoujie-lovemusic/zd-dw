@@ -19,7 +19,7 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!formData.name || !formData.phone) {
       toast({
         title: "请填写必填项",
@@ -42,7 +42,9 @@ const Contact = () => {
     });
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -52,21 +54,24 @@ const Contact = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      
+
       <main className="pt-20">
         {/* Hero Section */}
         <section className="relative h-[300px] flex items-center justify-center overflow-hidden">
-          <div 
+          <div
             className="absolute inset-0 bg-cover bg-center"
             style={{
-              backgroundImage: "url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&q=80')",
+              backgroundImage:
+                "url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&q=80')",
             }}
           >
             <div className="absolute inset-0 bg-accent/70"></div>
           </div>
-          
+
           <div className="relative z-10 text-center">
-            <h1 className="text-5xl font-bold text-primary-foreground mb-4">联系我们</h1>
+            <h1 className="text-5xl font-bold text-primary-foreground mb-4">
+              联系我们
+            </h1>
             <p className="text-xl text-primary-foreground/90">Contact Us</p>
           </div>
         </section>
@@ -78,7 +83,7 @@ const Contact = () => {
               {/* Contact Info */}
               <div>
                 <h2 className="text-3xl font-bold mb-8">联系方式</h2>
-                
+
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
@@ -86,8 +91,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <h3 className="font-bold text-lg mb-1">联系电话</h3>
-                      <p className="text-muted-foreground">全国统一服务热线：400-888-8888</p>
-                      <p className="text-muted-foreground">座机：0755-12345678</p>
+                      <p className="text-muted-foreground">18952783887</p>
                     </div>
                   </div>
 
@@ -97,8 +101,8 @@ const Contact = () => {
                     </div>
                     <div>
                       <h3 className="font-bold text-lg mb-1">电子邮箱</h3>
-                      <p className="text-muted-foreground">info@zhengdawindow.com</p>
-                      <p className="text-muted-foreground">service@zhengdawindow.com</p>
+                      <p className="text-muted-foreground">2390262276@qq.com</p>
+                      {/* <p className="text-muted-foreground">service@zhengdawindow.com</p> */}
                     </div>
                   </div>
 
@@ -107,9 +111,10 @@ const Contact = () => {
                       <MapPin className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-lg mb-1">公司地址</h3>
-                      <p className="text-muted-foreground">广东省深圳市南山区科技园</p>
-                      <p className="text-muted-foreground">正大门窗产业园A座</p>
+                      <h3 className="font-bold text-lg mb-1">门店地址</h3>
+                      <p className="text-muted-foreground">
+                        江苏省扬州市邗江区万都装饰城10栋147号
+                      </p>
                     </div>
                   </div>
 
@@ -119,15 +124,16 @@ const Contact = () => {
                     </div>
                     <div>
                       <h3 className="font-bold text-lg mb-1">营业时间</h3>
-                      <p className="text-muted-foreground">周一至周五：9:00 - 18:00</p>
-                      <p className="text-muted-foreground">周六至周日：9:00 - 17:00</p>
+                      <p className="text-muted-foreground">
+                        每天：9:00 - 18:00
+                      </p>
                     </div>
                   </div>
                 </div>
 
                 {/* Map placeholder */}
                 <div className="mt-8 aspect-video bg-secondary rounded-lg overflow-hidden">
-                  <img 
+                  <img
                     src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80"
                     alt="地图"
                     className="w-full h-full object-cover"
@@ -138,7 +144,7 @@ const Contact = () => {
               {/* Contact Form */}
               <div>
                 <h2 className="text-3xl font-bold mb-8">在线留言</h2>
-                
+
                 <div className="bg-card rounded-lg shadow-lg p-8">
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
@@ -204,7 +210,7 @@ const Contact = () => {
           </div>
         </section>
       </main>
-      
+
       <Footer />
     </div>
   );

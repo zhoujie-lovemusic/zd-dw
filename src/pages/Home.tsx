@@ -4,6 +4,28 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 
+// 案例数据（与 CaseGrid.tsx 保持一致）
+const caseItems = [
+  {
+    id: 1,
+    title: "湘银星城",
+    category: "residential",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+  },
+  {
+    id: 2,
+    title: "海景别墅",
+    category: "villa",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+  },
+  {
+    id: 3,
+    title: "中海金玺",
+    category: "residential",
+    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80",
+  },
+];
+
 const Home = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -150,24 +172,30 @@ const Home = () => {
                 在追求产品品质的道路上，我们一直走在行业前沿
               </p>
             </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[1, 2, 3].map((item) => (
-                <div 
-                  key={item}
-                  className="group cursor-pointer overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all duration-300"
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {caseItems.map((item) => (
+                <Link
+                  key={item.id}
+                  to="/cases"
+                  className="group cursor-pointer overflow-hidden bg-card rounded-lg shadow-sm hover:shadow-lg transition-all duration-300"
                 >
                   <div className="aspect-[4/3] overflow-hidden">
-                    <img 
-                      src={`https://images.unsplash.com/photo-${1600607687939 + item * 100}-ce8a6c25118c?w=800&q=80`}
-                      alt={`案例 ${item}`}
+                    <img
+                      src={item.image}
+                      alt={item.title}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                   </div>
-                </div>
+                  <div className="p-4 text-center">
+                    <h3 className="text-lg font-medium text-foreground group-hover:text-primary transition-colors">
+                      {item.title}
+                    </h3>
+                  </div>
+                </Link>
               ))}
             </div>
-            
+
             <div className="text-center mt-12">
               <Link to="/cases">
                 <Button variant="default" size="lg">

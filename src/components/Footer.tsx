@@ -4,7 +4,7 @@ const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-center gap-3 mb-6">
           <div className="w-10 h-10 bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg">
-            正
+            ZD
           </div>
           <span className="text-xl font-bold">正大门窗</span>
         </div>
