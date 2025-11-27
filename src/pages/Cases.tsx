@@ -5,7 +5,7 @@ import CaseCategories from "@/components/CaseCategories";
 import CaseGrid from "@/components/CaseGrid";
 import Footer from "@/components/Footer";
 
-const Index = () => {
+const Cases = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   return (
@@ -29,4 +29,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default Cases;
