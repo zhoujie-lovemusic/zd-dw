@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 interface CaseItem {
   id: number;
   title: string;
@@ -75,8 +77,9 @@ const CaseGrid = ({ selectedCategory }: { selectedCategory: string }) => {
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredCases.map((item) => (
-          <div 
-            key={item.id} 
+          <Link 
+            key={item.id}
+            to={`/cases/${item.id}`}
             className="group cursor-pointer overflow-hidden bg-card rounded-lg shadow-sm hover:shadow-lg transition-all duration-300"
           >
             <div className="aspect-[4/3] overflow-hidden">
@@ -91,7 +94,7 @@ const CaseGrid = ({ selectedCategory }: { selectedCategory: string }) => {
                 {item.title}
               </h3>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
