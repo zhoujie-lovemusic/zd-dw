@@ -1,5 +1,7 @@
+import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import NewsCategories from "@/components/NewsCategories";
 import { Link } from "react-router-dom";
 
 interface NewsItem {
@@ -63,6 +65,12 @@ const newsItems: NewsItem[] = [
 ];
 
 const News = () => {
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+
+  const filteredNews = selectedCategory === "all" 
+    ? newsItems 
+    : newsItems.filter(item => item.category === selectedCategory);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -88,7 +96,7 @@ const News = () => {
           </div>
         </section>
 
-        {/* News Grid */}
+        {/* News Content with Categories */}
         <section className="py-20 bg-background">
           <div className="container mx-auto px-6">
             <div className="text-center mb-12">
@@ -102,39 +110,47 @@ const News = () => {
               您现在的位置：<span className="text-foreground">首页</span> &gt; 新闻资讯
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {newsItems.map((item) => (
-                <div 
-                  key={item.id}
-                  className="group bg-card rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300"
-                >
-                  <div className="aspect-[16/10] overflow-hidden">
-                    <img 
-                      src={item.image} 
-                      alt={item.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs text-primary font-medium">{item.category}</span>
-                      <span className="text-xs text-muted-foreground">{item.date}</span>
-                    </div>
-                    <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground line-clamp-3">
-                      {item.excerpt}
-                    </p>
-                    <Link 
+            <div className="flex flex-col lg:flex-row gap-8">
+              {/* Categories Sidebar */}
+              <aside className="lg:w-80 flex-shrink-0">
+                <NewsCategories onCategoryChange={setSelectedCategory} />
+              </aside>
+
+              {/* News Grid */}
+              <div className="flex-1">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  {filteredNews.map((item) => (
+                    <Link
+                      key={item.id}
                       to={`/news/${item.id}`}
-                      className="inline-block mt-4 text-sm text-primary hover:underline"
+                      className="group bg-card rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300"
                     >
-                      查看详情 →
+                      <div className="aspect-[16/10] overflow-hidden">
+                        <img 
+                          src={item.image} 
+                          alt={item.title}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="p-6">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-xs text-primary font-medium">{item.category}</span>
+                          <span className="text-xs text-muted-foreground">{item.date}</span>
+                        </div>
+                        <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-muted-foreground line-clamp-3">
+                          {item.excerpt}
+                        </p>
+                        <span className="inline-block mt-4 text-sm text-primary">
+                          查看详情 →
+                        </span>
+                      </div>
                     </Link>
-                  </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
           </div>
         </section>
